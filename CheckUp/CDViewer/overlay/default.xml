@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Overay>
+    <Panel VerticalAlignment="Near"  HorizontalAlignment="Near" >
+        <Line>
+            <Block Tag="0x00100020" description="Patient's ID"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block  Tag="0x00100010" description="Patient's Name"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00101010" description="Patient's Age"><![CDATA[%s]]></Block>
+            <Block Tag="0x00100040" description="Patient's Sex"><![CDATA[/%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080020" description="Study Date"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080033" description="ContentTime"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Near" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00081070"  description="Operator name"><![CDATA[OP : %s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00181030" description="ProtocolName"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel VerticalAlignment="Far" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="0x00080060" description="Modality"><![CDATA[%s]]></Block>
+            <!-- <Block ><![CDATA[ ]]></Block>
+            <Block Tag="Image.Info.Number}" /> -->
+        </Line>
+        <Line>
+            <Block Tag="Index" />
+            <!-- <Block ><![CDATA[/]]></Block> -->
+            <!-- <Block Tag="FrameCount" />  -->
+        </Line>
+        <Line>
+            <Block Tag="0x00280011" description="Height"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[x]]></Block>
+            <Block Tag="0x00280010" description="Rows"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="Scale" />
+            <Block ><![CDATA[%]]></Block>
+        </Line>
+        <Line>
+            <Block ><![CDATA[W ]]></Block>
+            <Block Tag="WindowWidth"/>
+            <Block ><![CDATA[ L ]]></Block>
+            <Block Tag="WindowCenter" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Center" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="PatientOrientationInfo.Left" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Center" >
+        <Line>
+            <Block Tag="PatientOrientationInfo.Bottom" />
+        </Line>
+    </Panel>    
+</Overay>
+
+<!-- 
+미리정의된 항목(TAG)
+WindowWidth
+WindowCenter
+Scale
+ -->

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Overay>
+    <Panel VerticalAlignment="Near"  HorizontalAlignment="Near" >
+        <Line>
+            <Block Tag="0x00100020" description="Patient's ID"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block  Tag="0x00100010" description="Patient's Name"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00100040" description="Patient's Sex"><![CDATA[%s]]></Block>            
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00101010" description="Patient's Age"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080020" description="Study Date"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080033" description="Content Time"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Near" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00080080"  description="Institution name"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00080070"  description="Manufacturer"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00081090"  description="Manufacturer Model name"><![CDATA[%s]]></Block>  
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00180087"  description="Magnetic Field Strength"><![CDATA[%s]]></Block>  
+            <Block ><![CDATA[T]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00181030"  description="ProtocolName"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block ><![CDATA[OP :]]></Block>
+            <Block Tag="0x00081070"  description="Operators Name"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block ><![CDATA[SP :]]></Block>
+            <Block Tag="0x00201041" Precision="0.00" description="-Slice Location"><![CDATA[%.2f]]></Block>  
+        </Line>
+
+
+    </Panel>
+    <Panel VerticalAlignment="Far" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="0x0008103E" description="Series Description"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080060" description="Modality"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00200013" description="Instanace Number"><![CDATA[%s]]></Block>
+        </Line>
+
+        <Line>
+            <Block Tag="Index" />
+            <!-- <Block Text="/" />
+            <Block Text="{Binding Image.Info.FrameCount}" />
+            <Block Text=" " /> -->
+            <Block Tag="0x00201040" description="PositionReferenceIndicator"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00280011" description="Height"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[x]]></Block>
+            <Block Tag="0x00280010" description="Rows"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="Scale" />
+            <Block ><![CDATA[%]]></Block>
+        </Line>
+        <Line>
+            <Block ><![CDATA[W ]]></Block>
+            <Block Tag="WindowWidth"/>
+            <Block ><![CDATA[ L ]]></Block>
+            <Block Tag="WindowCenter" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Center" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="PatientOrientationInfo.Left" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Center" >
+        <Line>
+            <Block Tag="PatientOrientationInfo.Bottom" />
+        </Line>
+    </Panel>   
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00181314" description="Flip Angle"><![CDATA[FA %s]]></Block>
+            <Block Tag="0x00180020" description="Scanning Sequence"><![CDATA[ %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00180080" description="Repetition Time"><![CDATA[TR %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00180081" description="Echo Time"><![CDATA[TE %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00181100" description="Reconstruction Diameter"><![CDATA[FOV %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00180050" description="Slice Thickness"><![CDATA[Thk %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00181310" description="Acquisition Matrix"><![CDATA[%s]]></Block>
+        </Line>    
+        </Panel>   
+</Overay>
+
+
+<!-- 
+미리정의된 항목(TAG)
+WindowWidth
+WindowCenter
+Scale
+ -->

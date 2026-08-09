@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="ks_c_5601-1987"?>
+<DICOMViewer>
+  <PatientInfo>
+    <HospitalName>JANGPH</HospitalName>
+    <PatID>3634</PatID>
+    <PatName>우지석</PatName>
+    <BirthDate>1967-03-01</BirthDate>
+    <Sex>M</Sex>
+    <Modality>US</Modality>
+    <StudyName>[검진]간초음파</StudyName>
+    <StudyDate>2025-12-09</StudyDate>
+    <FolderPath>_251209102612</FolderPath>
+  </PatientInfo>
+  <PatientInfo>
+    <HospitalName>JANGPH</HospitalName>
+    <PatID>3634</PatID>
+    <PatName>우지석</PatName>
+    <BirthDate>1967-03-01</BirthDate>
+    <Sex>M</Sex>
+    <Modality>US</Modality>
+    <StudyName>[검진]간초음파</StudyName>
+    <StudyDate>2025-05-09</StudyDate>
+    <FolderPath>_251209102612</FolderPath>
+  </PatientInfo>
+</DICOMViewer>

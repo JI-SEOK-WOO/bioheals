@@ -1,0 +1,30 @@
+{
+  "general": {
+    "exam_type": "일반건강검진",
+    "name": "우지석",
+    "bmi": 6973.0,
+    "total_cholesterol": 200,
+    "triglycerides": 70,
+    "ast": 32,
+    "alt": 37
+  },
+  "stomach": {
+    "exam_type": "위암검진",
+    "judgment": "소견이 위암의심, 조기위암, 진행위암인 경우에는 다음연도 1월말까지 위내시경검사를 받을 수 있습니다."
+  },
+  "liver": {
+    "exam_type": "간암검진",
+    "judgment": "구분에 따른 판정기"
+  },
+  "colon": {
+    "exam_type": "대장암검진"
+  },
+  "cardiovascular": {
+    "exam_type": "심뇌혈관질환위험평가",
+    "name": "우지석",
+    "assessment_date": "2025-05-12",
+    "blood_pressure_systolic": 147,
+    "blood_pressure_diastolic": 104,
+    "blood_sugar": 101
+  }
+}

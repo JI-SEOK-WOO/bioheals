@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(taskkill:*)",
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "Bash(npm run build:*)",
+      "Bash(python -m py_compile:*)",
+      "Bash(python app.py:*)",
+      "Bash(chcp 65001)",
+      "Bash(set PYTHONIOENCODING=utf-8:*)",
+      "Bash(PYTHONIOENCODING=utf-8 python:*)",
+      "Bash(python:*)",
+      "Bash(PYTHONUTF8=1 python:*)",
+      "Bash(npx vite build)",
+      "mcp__ide__getDiagnostics",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(tee:*)",
+      "Bash(echo:*)",
+      "Bash(timeout:*)",
+      "Bash(ping:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(where:*)",
+      "Bash(C:/Python313/python.exe:*)",
+      "Bash(netstat:*)",
+      "Bash(tasklist:*)",
+      "Bash(.biohealsScriptsactivate)",
+      "Bash(biohealsScriptspython.exe test_blood_pressure.py)",
+      "Bash(./bioheals/Scripts/python.exe:*)",
+      "Bash(pip install:*)",
+      "Bash(npm run dev)",
+      "Bash(xcopy:*)",
+      "Bash(robocopy:*)",
+      "Bash(Get-Content \"C:\\Users\\Police\\BioHeals\\BioHeals_정상작동_심평원암센터\\server.log\" -Tail 50)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

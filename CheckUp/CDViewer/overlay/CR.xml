@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Overay>
+    <Panel VerticalAlignment="Near"  HorizontalAlignment="Near" >
+        <Line>
+            <Block  Tag="0x00100010" description="Patient's Name"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00100040" description="Patient's Sex"><![CDATA[%s]]></Block>            
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00101010" description="Patient's Age"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00100020" description="Patient's ID"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080030" description="Study Time"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080020" description="Study Date"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Near" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00080080"  description="Institution name"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00081070"  description="Operator name"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00080060" description="Modality"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00200013" description="Instanace Number"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="Index" />
+            <!-- <Block Text="/" />
+            <Block Text="{Binding Image.Info.FrameCount}" />
+            <Block Text=" " /> -->
+            <Block Tag="0x00201040" description="PositionReferenceIndicator"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel VerticalAlignment="Far" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="0x00204000" description="Image Comment"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block ><![CDATA[KVP ]]></Block>
+            <Block Tag="0x00180060" description="KVP"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block ><![CDATA[MAS ]]></Block>
+            <Block Tag="0x00181152" description="Exposer"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Center" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="PatientOrientationInfo.Left" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Center" >
+        <Line>
+            <Block Tag="PatientOrientationInfo.Bottom" />
+        </Line>
+    </Panel>   
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00280011" description="Height"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[x]]></Block>
+            <Block Tag="0x00280010" description="Rows"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="Scale" />
+            <Block ><![CDATA[%]]></Block>
+        </Line>
+        <Line>
+            <Block ><![CDATA[W ]]></Block>
+            <Block Tag="WindowWidth"/>
+            <Block ><![CDATA[ L ]]></Block>
+            <Block Tag="WindowCenter" />
+        </Line>
+        </Panel>   
+</Overay>
+
+<!-- 
+미리정의된 항목(TAG)
+WindowWidth
+WindowCenter
+Scale
+ -->

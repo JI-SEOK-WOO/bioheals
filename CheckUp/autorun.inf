@@ -1,0 +1,5 @@
+[autorun]
+shellexecute=CDViewer\CDViewer.exe
+icon=ViewRexCD.ico
+label="ViewRex CD Publisher"
+action="Run to ViewRex CD Publisher"

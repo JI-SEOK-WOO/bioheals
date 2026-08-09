@@ -1,0 +1,1 @@
+import{_ as e}from"./index-CODL1iu8.js";import{c as o,b as r}from"./vue-vendor-D4NpAQea.js";import"./pdf-vendor-D7HrI6pR.js";const t={};function c(n,a){return r(),o("div",null,"🏥 여기는 병원 찾기 페이지입니다")}const i=e(t,[["render",c]]);export{i as default};

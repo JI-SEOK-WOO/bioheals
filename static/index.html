@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self'
+        https://stdpay.inicis.com
+        https://stdux.inicis.com
+        https://iniweb.inicis.com
+        https://cdnjs.cloudflare.com
+        https://t1.daumcdn.net
+        https://js.tosspayments.com
+        https://dapi.kakao.com
+        'unsafe-inline';
+      style-src 'self'
+        https://stdpay.inicis.com
+        'unsafe-inline';
+      img-src 'self'
+        https://stdpay.inicis.com
+        https://stdux.inicis.com
+        data:;
+      frame-src
+        https://stdpay.inicis.com
+        https://stdux.inicis.com
+        https://iniweb.inicis.com;
+      connect-src 'self'
+        https://stdpay.inicis.com
+        https://stdux.inicis.com
+        https://iniweb.inicis.com
+        https://cdnjs.cloudflare.com
+        https://t1.daumcdn.net
+        https://js.tosspayments.com
+        https://dapi.kakao.com;
+    ">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + Vue</title>
+    <!-- Daum 우편번호 서비스 -->
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <!-- html2pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- 이니시스 결제 스크립트 (프로덕션 환경에서 안정적으로 로드) -->
+    <script src="https://stdpay.inicis.com/stdjs/INIStdPay.js" charset="UTF-8"></script>
+    <!-- 전역 스크립트 로드 상태 추적 -->
+    <script>
+      window._inicisScriptLoading = false;
+      window._inicisScriptLoaded = false;
+      window._inicisScriptLoadPromise = null;
+      
+      // 객체 확인 함수
+      const checkInicisLoaded = function() {
+        if (typeof window.INIStdPay !== 'undefined' && window.INIStdPay && typeof window.INIStdPay.pay === 'function') {
+          return true;
+        }
+        if (typeof window.INIStd !== 'undefined' && window.INIStd && typeof window.INIStd.pay === 'function') {
+          return true;
+        }
+        return false;
+      };
+      
+      // 전역 스크립트 로드 함수 (재사용 가능)
+      window.loadInicisScriptGlobal = function() {
+        if (window._inicisScriptLoadPromise) {
+          return window._inicisScriptLoadPromise;
+        }
+        
+        if (checkInicisLoaded()) {
+          window._inicisScriptLoaded = true;
+          return Promise.resolve();
+        }
+        
+        if (window._inicisScriptLoading) {
+          return new Promise((resolve, reject) => {
+            const checkInterval = setInterval(() => {
+              if (window._inicisScriptLoaded) {
+                clearInterval(checkInterval);
+                resolve();
+              } else if (!window._inicisScriptLoading) {
+                clearInterval(checkInterval);
+                reject(new Error('스크립트 로드 실패'));
+              }
+            }, 100);
+            setTimeout(() => {
+              clearInterval(checkInterval);
+              reject(new Error('스크립트 로드 타임아웃'));
+            }, 30000);
+          });
+        }
+        
+        window._inicisScriptLoading = true;
+        window._inicisScriptLoadPromise = new Promise((resolve, reject) => {
+          const scriptUrl = 'https://stdpay.inicis.com/stdjs/INIStdPay.js';
+          
+          // 기존 스크립트 확인
+          const existingScript = document.querySelector('script[src*="INIStdPay.js"]');
+          if (existingScript && (existingScript.complete || existingScript.readyState === 'complete')) {
+            setTimeout(() => {
+              if (checkInicisLoaded()) {
+                window._inicisScriptLoaded = true;
+                window._inicisScriptLoading = false;
+                resolve();
+              } else {
+                window._inicisScriptLoading = false;
+                reject(new Error('기존 스크립트에서 객체를 찾을 수 없음'));
+              }
+            }, 1000);
+            return;
+          }
+          
+          // 새 스크립트 로드
+          const script = document.createElement('script');
+          script.src = scriptUrl;
+          script.charset = 'UTF-8';
+          script.async = false;
+          script.crossOrigin = 'anonymous';
+          
+          let resolved = false;
+          const timeout = setTimeout(() => {
+            if (!resolved) {
+              resolved = true;
+              window._inicisScriptLoading = false;
+              script.remove();
+              reject(new Error('스크립트 로드 타임아웃 (15초)'));
+            }
+          }, 15000);
+          
+          script.onload = function() {
+            if (resolved) return;
+            setTimeout(() => {
+              let checkCount = 0;
+              const maxChecks = 50; // 5초로 단축
+              const checkInterval = setInterval(() => {
+                checkCount++;
+                if (checkInicisLoaded()) {
+                  clearInterval(checkInterval);
+                  clearTimeout(timeout);
+                  if (!resolved) {
+                    resolved = true;
+                    window._inicisScriptLoaded = true;
+                    window._inicisScriptLoading = false;
+                    console.log('✅ 이니시스 스크립트 전역 로드 완료');
+                    resolve();
+                  }
+                } else if (checkCount >= maxChecks) {
+                  clearInterval(checkInterval);
+                  clearTimeout(timeout);
+                  if (!resolved) {
+                    resolved = true;
+                    window._inicisScriptLoading = false;
+                    reject(new Error('스크립트 로드 후 객체를 찾을 수 없음'));
+                  }
+                }
+              }, 100);
+            }, 500);
+          };
+          
+          script.onerror = function() {
+            if (resolved) return;
+            resolved = true;
+            clearTimeout(timeout);
+            window._inicisScriptLoading = false;
+            script.remove();
+            reject(new Error('스크립트 로드 실패 (네트워크 오류)'));
+          };
+          
+          try {
+            document.head.appendChild(script);
+            console.log('📥 이니시스 스크립트 전역 로드 시작...');
+          } catch (e) {
+            resolved = true;
+            clearTimeout(timeout);
+            window._inicisScriptLoading = false;
+            reject(new Error('스크립트 추가 실패: ' + e.message));
+          }
+        });
+        
+        return window._inicisScriptLoadPromise;
+      };
+    </script>
+    <!-- 방법 1: 직접 동기 로드 (가장 안정적) -->
+    <script src="https://stdpay.inicis.com/stdjs/INIStdPay.js" charset="UTF-8" id="inicis-script-sync" onerror="console.warn('⚠️ 이니시스 스크립트 동기 로드 실패'); if (typeof window.loadInicisScriptGlobal === 'function') { window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 전역 스크립트 로드도 실패:', e)); }"></script>
+    <!-- 방법 2: 스크립트 로드 확인 및 백업 로드 -->
+    <script>
+      (function() {
+        // 즉시 확인
+        if (checkInicisLoaded()) {
+          console.log('✅ 이니시스 스크립트 동기 로드 성공 (즉시 확인)');
+          window._inicisScriptLoaded = true;
+          return;
+        }
+        
+        // 스크립트 태그 확인
+        const syncScript = document.getElementById('inicis-script-sync');
+        if (syncScript) {
+          // 스크립트가 완료되었는지 확인
+          if (syncScript.complete || syncScript.readyState === 'complete') {
+            // 완료된 경우 객체 확인 (최대 5초)
+            let checkCount = 0;
+            const maxChecks = 50;
+            const checkInterval = setInterval(function() {
+              checkCount++;
+              if (checkInicisLoaded()) {
+                console.log('✅ 이니시스 스크립트 로드 확인됨 (재확인:', checkCount, ')');
+                window._inicisScriptLoaded = true;
+                clearInterval(checkInterval);
+              } else if (checkCount >= maxChecks) {
+                clearInterval(checkInterval);
+                console.warn('⚠️ 이니시스 스크립트 동기 로드 실패, 전역 로드 함수 사용');
+                if (typeof window.loadInicisScriptGlobal === 'function') {
+                  window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 전역 스크립트 로드 실패:', e));
+                }
+              }
+            }, 100);
+          } else {
+            // 스크립트가 로딩 중이면 onload 이벤트 대기
+            syncScript.onload = function() {
+              setTimeout(function() {
+                if (checkInicisLoaded()) {
+                  console.log('✅ 이니시스 스크립트 동기 로드 성공 (onload)');
+                  window._inicisScriptLoaded = true;
+                } else {
+                  console.warn('⚠️ 이니시스 스크립트 동기 로드 실패, 전역 로드 함수 사용');
+                  if (typeof window.loadInicisScriptGlobal === 'function') {
+                    window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 전역 스크립트 로드 실패:', e));
+                  }
+                }
+              }, 1000);
+            };
+            
+            syncScript.onerror = function() {
+              console.warn('⚠️ 이니시스 스크립트 동기 로드 실패 (onerror), 전역 로드 함수 사용');
+              if (typeof window.loadInicisScriptGlobal === 'function') {
+                window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 전역 스크립트 로드 실패:', e));
+              }
+            };
+            
+            // 타임아웃 설정 (15초)
+            setTimeout(function() {
+              if (!checkInicisLoaded()) {
+                console.warn('⚠️ 이니시스 스크립트 동기 로드 타임아웃, 전역 로드 함수 사용');
+                if (typeof window.loadInicisScriptGlobal === 'function') {
+                  window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 전역 스크립트 로드 실패:', e));
+                }
+              }
+            }, 15000);
+          }
+        } else {
+          // 동기 스크립트 태그가 없으면 전역 로드 함수 사용
+          console.warn('⚠️ 동기 스크립트 태그를 찾을 수 없음, 전역 로드 함수 사용');
+          if (typeof window.loadInicisScriptGlobal === 'function') {
+            window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 전역 스크립트 로드 실패:', e));
+          }
+        }
+        
+        // 페이지 로드 완료 후 추가 확인 및 사전 로드 시도
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+              if (!checkInicisLoaded() && typeof window.loadInicisScriptGlobal === 'function') {
+                console.log('🔄 DOMContentLoaded 후 이니시스 스크립트 사전 로드 시도...');
+                window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 사전 로드 실패:', e));
+              }
+            }, 2000);
+          });
+        } else {
+          setTimeout(function() {
+            if (!checkInicisLoaded() && typeof window.loadInicisScriptGlobal === 'function') {
+              console.log('🔄 페이지 로드 후 이니시스 스크립트 사전 로드 시도...');
+              window.loadInicisScriptGlobal().catch(e => console.warn('⚠️ 사전 로드 실패:', e));
+            }
+          }, 2000);
+        }
+      })();
+      
+      // 이니시스 스크립트 로드 후 form 확인
+      window.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('INIpayForm');
+        if (form) {
+          console.log('✅ 페이지 로드 시 INIpayForm 확인됨:', form.id);
+          window.INIpayForm = form;
+        } else {
+          console.warn('⚠️ 페이지 로드 시 INIpayForm을 찾을 수 없습니다');
+        }
+      });
+    </script>
+    <!-- 토스페이먼츠 결제 스크립트 -->
+    <script src="https://js.tosspayments.com/v1/payment"></script>
+<<<<<<< HEAD
+    <script type="module" crossorigin src="/assets/index-CODL1iu8.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vue-vendor-D4NpAQea.js">
+    <link rel="modulepreload" crossorigin href="/assets/pdf-vendor-D7HrI6pR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-bHJnGioK.css">
+=======
+    <script type="module" crossorigin src="/assets/index-BbSe6MTw.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-COQ163aO.css">
+>>>>>>> ae46e5354c14da60e5aae6262f56fe0962dd5d05
+  </head>
+  <body>
+    <!-- 이니시스 결제를 위한 form 요소 (페이지 로드 시 미리 생성) -->
+    <!-- 기존 app.js의 SendPayForm_id와 동일한 구조 -->
+    <form id="INIpayForm" name="INIpayForm" method="post" action="" target="_blank" style="display: none; position: absolute; top: -9999px; left: -9999px;">
+      <!-- 이니시스가 필요로 하는 필수 input 필드들 -->
+      <input type="hidden" name="version" id="version" value="">
+      <input type="hidden" name="gopaymethod" id="gopaymethod" value="">
+      <input type="hidden" name="mid" id="mid" value="">
+      <input type="hidden" name="oid" id="oid" value="">
+      <input type="hidden" name="price" id="price" value="">
+      <input type="hidden" name="timestamp" id="timestamp" value="">
+      <input type="hidden" name="signature" id="signature" value="">
+      <input type="hidden" name="verification" id="verification" value="">
+      <input type="hidden" name="mKey" id="mKey" value="">
+      <input type="hidden" name="use_chkfake" id="use_chkfake" value="">
+      <input type="hidden" name="currency" id="currency" value="WON">
+      <input type="hidden" name="goodname" id="goodname" value="">
+      <input type="hidden" name="buyername" id="buyername" value="">
+      <input type="hidden" name="buyertel" id="buyertel" value="">
+      <input type="hidden" name="buyeremail" id="buyeremail" value="">
+      <input type="hidden" name="returnUrl" id="returnUrl" value="">
+      <input type="hidden" name="closeUrl" id="closeUrl" value="">
+      <input type="hidden" name="acceptmethod" id="acceptmethod" value="">
+    </form>
+    
+    <div id="app"></div>
+    
+    <!-- AI 챗봇 링크 (내부 챗봇으로 변경) -->
+    <button id="chatbot-link" class="bt-kakao" style="position: fixed; bottom: 150px; right: 20px; z-index: 1000; border: none; background: none; cursor: pointer;" title="AI 추가 상담하기">
+      <img src="/img/logo.jpg" style="width: 74px; height: 74px; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.3s ease;" alt="AI 의료 상담" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    </button>
+
+    <script>
+      // 챗봇 링크 클릭 시 AI와 추가 상담하기와 동일하게 동작
+      document.getElementById('chatbot-link').addEventListener('click', function(e) {
+        const aiReply = sessionStorage.getItem('aiReply');
+        if (aiReply) {
+          // 문진 결과가 있으면 결과 페이지로 이동하고 상담 모달 열기
+          window.location.href = '/result?openConsultation=true';
+        } else {
+          // 문진 결과가 없으면 문진 페이지로 이동
+          window.location.href = '/form';
+        }
+      });
+    </script>
+    
+
+  </body>
+</html>
+<!-- index.html 또는 public/index.html -->
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=78b3238c5e9a87c88b646e361268b123&autoload=false&libraries=services"></script>

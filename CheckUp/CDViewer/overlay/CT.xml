@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Overay>
+    <Panel VerticalAlignment="Near"  HorizontalAlignment="Near" >
+        <Line>
+            <Block Tag="0x00100020" description="Patient's ID"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block  Tag="0x00100010" description="Patient's Name"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00100040" description="Patient's Sex"><![CDATA[%s]]></Block>            
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00101010" description="Patient's Age"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080020" description="Study Date"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080033" description="Content Time"><![CDATA[%s]]></Block>
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Near" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00080080"  description="Institution name"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00080070"  description="Manufacturer"><![CDATA[%s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00081070"  description="Operators Name"><![CDATA[OP : %s]]></Block>  
+        </Line>
+        <Line>
+            <Block Tag="0x00201041" Precision="0.00" description="-Slice Location"><![CDATA[SP : %.2f]]></Block>  
+        </Line>
+
+
+    </Panel>
+    <Panel VerticalAlignment="Far" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="0x0008103E" description="Series Description"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00204000" description="Image Comment"><![CDATA[%s]]></Block>
+        </Line>
+        <Line>
+            <Block Tag="0x00080060" description="Modality"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="0x00200013" description="Instanace Number"><![CDATA[%s]]></Block>
+        </Line>
+
+        <Line>
+            <Block Tag="Index" />
+            <!-- <Block Text="/" />
+            <Block Text="{Binding Image.Info.FrameCount}" />
+            <Block Text=" " /> -->
+        </Line>
+        <Line>
+            <Block Tag="0x00280011" description="Height"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[x]]></Block>
+            <Block Tag="0x00280010" description="Rows"><![CDATA[%s]]></Block>
+            <Block ><![CDATA[ ]]></Block>
+            <Block Tag="Scale" />
+            <Block ><![CDATA[%]]></Block>
+        </Line>
+        <Line>
+            <Block ><![CDATA[W ]]></Block>
+            <Block Tag="WindowWidth"/>
+            <Block ><![CDATA[ L ]]></Block>
+            <Block Tag="WindowCenter" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Center" HorizontalAlignment="Near">
+        <Line>
+            <Block Tag="PatientOrientationInfo.Left" />
+        </Line>
+    </Panel>
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Center" >
+        <Line>
+            <Block Tag="PatientOrientationInfo.Bottom" />
+        </Line>
+    </Panel>   
+    <Panel  VerticalAlignment="Far" HorizontalAlignment="Far">
+        <Line>
+            <Block Tag="0x00180060" description="KVP"><![CDATA[KVP %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00181151" description="X-ray Tube Current"><![CDATA[mA %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00181120" description="Gantry/Detector Tilt"><![CDATA[Tilt %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00181100" description="Reconstruction Diameter"><![CDATA[FOV %s]]></Block>
+        </Line>    
+        <Line>
+            <Block Tag="0x00180050" description="Slice Thickness"><![CDATA[Thk %s]]></Block>
+        </Line>    
+    </Panel>   
+</Overay>
+<!-- 
+미리정의된 항목(TAG)
+WindowWidth
+WindowCenter
+Scale
+ -->
